@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome</title>
+    {% load static %}
+    <!-- Include Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(120deg, #6a11cb, #2575fc);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .btn {
+            width: 220px;
+            font-size: 18px;
+            padding: 12px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background-color: #6a11cb;
+            border: none;
+        }
+        .btn-secondary {
+            background-color: #2575fc;
+            border: none;
+        }
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        .btn:focus {
+            outline: none;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to the Registration Portal</h1>
+        <div class="d-flex justify-content-center flex-wrap mt-4">
+            <!-- User Registration Button -->
+            <button class="btn btn-primary m-2" onclick="redirectToUser()">User Registration</button>
+            <!-- Worker Registration Button -->
+            <button class="btn btn-secondary m-2" onclick="redirectToWorker()">Worker Registration</button>
+            <!-- Admin Login Button -->
+            <button class="btn btn-secondary m-2" onclick="redirectToAdmin()">Admin Login</button>
+            <button class="btn btn-secondary m-2" onclick="redirectToContractor()">Contractor Register</button>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle JS (with Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript for Redirection -->
+    <script>
+        // Redirect to the User Registration page
+        function redirectToUser() {
+            window.location.href = "{% url 'register' %}";  // Django URL for user registration
+        }
+
+        // Redirect to the Worker Registration page
+        function redirectToWorker() {
+            window.location.href = "{% url 'worker_register' %}";  // Django URL for worker registration
+        }
+
+        // Redirect to the Admin Login page
+        function redirectToAdmin() {
+            window.location.href = "{% url 'admin_login' %}";  // Django URL for admin login
+        }
+        function redirectToContractor() {
+            window.location.href = "{% url 'contractor_register' %}";  // Django URL for admin login
+        }
+    </script>
+</body>
+</html>

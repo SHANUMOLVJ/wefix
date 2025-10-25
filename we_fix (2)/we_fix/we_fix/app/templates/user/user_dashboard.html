@@ -1,0 +1,85 @@
+<!-- user_dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Portal Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: Arial, sans-serif;
+        }
+        .header {
+            background-color: #343a40;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            margin-top: 30px;
+        }
+        .card {
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .card-header {
+            background-color: #007bff;
+            color: white;
+            font-size: 18px;
+            text-align: center;
+        }
+        .btn {
+            width: 100%;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>User Portal Dashboard</h1>
+        <p>Welcome, {{ user.username }}! Access your features below:</p>
+    </div>
+
+<div class="container">
+    <div class="row">
+        <!-- Request Work Section -->
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">Request Work</div>
+                <div class="card-body">
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="contractor" class="form-label">Select Contractor</label>
+                            <select name="contractor" class="form-select">
+                                {% for contractor in contractors %}
+                                    <option value="{{ contractor.id }}">{{ contractor.company }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="work_description" class="form-label">Work Description</label>
+                            <textarea name="work_description" class="form-control" id="work_description" rows="3"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Request Work</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Other Sections like Profile, Tasks, etc. -->
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

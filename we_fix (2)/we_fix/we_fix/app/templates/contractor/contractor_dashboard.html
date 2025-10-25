@@ -1,0 +1,74 @@
+<!-- contractor_dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contractor Dashboard</title>
+    {% load static %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container mt-5">
+        <h2>Contractor Dashboard</h2>
+    
+        <div class="alert alert-info">
+            Total Workers: {{ total_workers }}
+        </div>
+    
+        <h4>List of Workers</h4>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+                {% for worker in workers %}
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="workers" value="{{ worker.id }}" id="worker{{ worker.id }}">
+                        <label class="form-check-label" for="worker{{ worker.id }}">
+                            {{ worker.username }} ({{ worker.email }})
+                        </label>
+                    </div>
+                {% endfor %}
+            </div>
+    
+            <div class="alert alert-info">
+                <p>Total Work Requests: {{ work_requests.count }}</p>
+            </div>
+        
+            <h4>Pending Work Requests</h4>
+            <ul class="list-group">
+                {% for request in work_requests %}
+                    <li class="list-group-item">
+                        <strong>{{ request.username }}</strong> requested work:
+                        <p>{{ request.work_description }}</p>
+                        <small>Requested on: {{ request.date_requested }}</small>
+                        <!-- Optionally, add a button to mark work as completed -->
+                        <a href="{% url 'mark_work_completed' request.id %}" class="btn btn-success btn-sm">Mark as Completed</a>
+                    </li>
+                {% empty %}
+                    <li class="list-group-item">No work requests at the moment.</li>
+                {% endfor %}
+            </ul>
+        
+            <div class="mb-3">
+                <label for="work_description" class="form-label">Work Description</label>
+                <textarea class="form-control" id="work_description" name="work_description" rows="3" placeholder="Enter the work description"></textarea>
+            </div>
+    
+            <button type="submit" class="btn btn-primary">Assign Work</button>
+        </form>
+    
+        {% if messages %}
+            <div class="mt-3">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
